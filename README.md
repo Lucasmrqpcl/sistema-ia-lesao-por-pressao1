@@ -1,62 +1,45 @@
-🩺 Sistema de Inteligência Artificial para Identificação de Lesões por Pressão (LPP) (VERSION BETA)
+# 🩺 Artificial Intelligence System for Pressure Injury Identification (PI) (BETA)
 
-⚠️ Aviso de Conteúdo Sensível
-Este projeto utiliza imagens reais de lesões por pressão, que podem ser consideradas fortes ou desconfortáveis para algumas pessoas.
-As imagens são usadas exclusivamente para fins educacionais, científicos e de pesquisa, respeitando o contexto da área da saúde.
+⚠️ Sensitive Content Notice
 
-📌 Descrição do Projeto
+This project uses real images of pressure injuries, which may be graphic or uncomfortable for some people. The images are used exclusively for educational, scientific, and research purposes, within a healthcare context.
 
-Este projeto tem como objetivo o desenvolvimento de um sistema de Inteligência Artificial (IA) capaz de identificar lesões por pressão (LPP) e classificar automaticamente o grau da lesão, a partir da análise de imagens.
+## 📌 Project Description
 
-A proposta do sistema é auxiliar estudantes e profissionais da área da saúde, especialmente da enfermagem, no reconhecimento visual das lesões por pressão, contribuindo para:
+This project aims to develop an Artificial Intelligence (AI) system capable of identifying pressure injuries (PI) and automatically classifying their stage from image analysis.
 
-*Apoio ao diagnóstico*
+The system is intended to support healthcare students and professionals, especially nursing students and professionals, in the visual recognition of pressure injuries, contributing to:
 
-*Aprendizado clínico*
+- Diagnostic support
+- Clinical learning
+- Standardization of injury assessment
+- Reduction of human errors when identifying PI stage
 
-*Padronização da avaliação das lesões*
+## 🎯 System Objectives
 
-*Redução de erros humanos na identificação do grau da LPP*
+- Detect the presence of pressure injuries in images
+- Automatically classify PI stages (e.g., Stages I, II, III, and IV)
+- Use Computer Vision and Machine Learning techniques
+- Serve as a foundation for academic, scientific, or clinical prototype projects
 
-🎯 Objetivos do Sistema
+## 🧠 Technologies Used
 
-*Detectar a presença de lesões por pressão em imagens*
+- Python
+- TensorFlow / Keras
+- OpenCV
+- NumPy
+- Scikit-learn
+- Visual Studio Code
+- Git & GitHub
 
-*Classificar automaticamente o grau da LPP (ex: Grau I, II, III e IV)*
+## 📂 Project Structure
 
-*Utilizar técnicas de Visão Computacional e Aprendizado de Máquina*
+- `dataset/` → Images used for training and validation
+- `treinar_modelo.py` → Model training script
+- `testar_imagem.py` → Script for testing individual images
+- `modelo_lesao_lpp.h5` → Trained model
+- `teste.jpg` → Test image
 
-*Servir como base para projetos acadêmicos, científicos ou protótipos clínicos*
+## ⚕️ Ethical Note
 
-🧠 Tecnologias Utilizadas
-
-*Python*
-
-*TensorFlow / Keras*
-
-*OpenCV*
-
-*NumPy*
-
-*Scikit-learn*
-
-Visual Studio Code
-
-*Git & GitHub*
-
-📂 Estrutura do Projeto
-
-dataset/ → Imagens utilizadas para treinamento e validação
-
-*treinar_modelo.py → Script de treinamento do modelo*
-
-*testar_imagem.py → Script para testar imagens individuais*
-
-*modelo_lesao_lpp.h5 → Modelo treinado*
-
-teste.jpg → Imagem de teste
-
-⚕️ Observação Ética
-
-Este sistema não substitui o diagnóstico médico ou de enfermagem.
-Seu uso é educacional e experimental, devendo sempre ser complementado pela avaliação de um profissional qualificado.
+This system does not replace medical or nursing diagnosis. It is intended for educational and experimental use and must always be supplemented by assessment from a qualified professional.
