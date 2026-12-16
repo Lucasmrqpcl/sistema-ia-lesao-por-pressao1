@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+uploads/
+*.zip
+*.npy
+*.npz
+!classificador_dino.npz
+!ridge_base.npz
+dataset/externo_figshare/
+dataset/kaggle_lpp/
+modelo_lesao_lpp_externo.keras
+modelo_lesao_lpp_adaptado.keras

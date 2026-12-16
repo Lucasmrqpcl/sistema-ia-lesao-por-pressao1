@@ -1,0 +1,88 @@
+{
+  "model": "modelo_lesao_lpp_adaptado.keras",
+  "dataset_original": {
+    "original_treino": 857,
+    "original_validacao_limpa": 228,
+    "conflitos_excluidos": 2,
+    "duplicatas_cross_split_excluidas": 2
+  },
+  "dataset_externo": {
+    "estagio1": {
+      "treino_externo": 47,
+      "teste_externo": 12
+    },
+    "estagio2": {
+      "treino_externo": 45,
+      "teste_externo": 12
+    },
+    "estagio3": {
+      "treino_externo": 69,
+      "teste_externo": 18
+    },
+    "estagio4": {
+      "treino_externo": 51,
+      "teste_externo": 13
+    }
+  },
+  "avaliacao_original_limpa": {
+    "total": 228,
+    "correct": 172,
+    "accuracy": 75.44,
+    "mean_confidence": 72.67,
+    "accepted_at_70_percent": 130,
+    "coverage_at_70_percent": 57.02,
+    "accepted_accuracy": 82.31,
+    "confusion_matrix": {
+      "estagio1": {
+        "estagio1": 31,
+        "estagio2": 7
+      },
+      "estagio2": {
+        "estagio1": 4,
+        "estagio2": 45,
+        "estagio3": 5,
+        "estagio4": 2
+      },
+      "estagio3": {
+        "estagio2": 1,
+        "estagio3": 47,
+        "estagio4": 24
+      },
+      "estagio4": {
+        "estagio2": 2,
+        "estagio3": 11,
+        "estagio4": 49
+      }
+    }
+  },
+  "teste_externo_intacto": {
+    "total": 55,
+    "correct": 35,
+    "accuracy": 63.64,
+    "mean_confidence": 69.52,
+    "accepted_at_70_percent": 27,
+    "coverage_at_70_percent": 49.09,
+    "accepted_accuracy": 85.19,
+    "confusion_matrix": {
+      "estagio1": {
+        "estagio1": 12
+      },
+      "estagio2": {
+        "estagio1": 2,
+        "estagio2": 8,
+        "estagio4": 2
+      },
+      "estagio3": {
+        "estagio1": 2,
+        "estagio2": 8,
+        "estagio3": 6,
+        "estagio4": 2
+      },
+      "estagio4": {
+        "estagio3": 4,
+        "estagio4": 9
+      }
+    }
+  },
+  "observacao": "Modelo adaptado salvo separadamente; ativação no app depende da comparação com o modelo atual."
+}

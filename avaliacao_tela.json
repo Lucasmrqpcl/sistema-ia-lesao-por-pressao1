@@ -1,0 +1,158 @@
+{
+  "original00": {
+    "acertos": 244,
+    "aceitas": 175,
+    "erros_aceitos": 24,
+    "por_estagio": [
+      49,
+      63,
+      65,
+      67
+    ],
+    "acertos_aceitos_estagio1": 38,
+    "erros_aceitos_como_1": 1
+  },
+  "original01": {
+    "acertos": 240,
+    "aceitas": 181,
+    "erros_aceitos": 25,
+    "por_estagio": [
+      47,
+      62,
+      67,
+      64
+    ],
+    "acertos_aceitos_estagio1": 38,
+    "erros_aceitos_como_1": 1
+  },
+  "original10": {
+    "acertos": 241,
+    "aceitas": 180,
+    "erros_aceitos": 27,
+    "por_estagio": [
+      49,
+      64,
+      62,
+      66
+    ],
+    "acertos_aceitos_estagio1": 38,
+    "erros_aceitos_como_1": 1
+  },
+  "original11": {
+    "acertos": 240,
+    "aceitas": 186,
+    "erros_aceitos": 27,
+    "por_estagio": [
+      47,
+      64,
+      63,
+      66
+    ],
+    "acertos_aceitos_estagio1": 40,
+    "erros_aceitos_como_1": 1
+  },
+  "original75_0": {
+    "acertos": 230,
+    "aceitas": 186,
+    "erros_aceitos": 29,
+    "por_estagio": [
+      50,
+      58,
+      59,
+      63
+    ],
+    "acertos_aceitos_estagio1": 37,
+    "erros_aceitos_como_1": 2
+  },
+  "original75_1": {
+    "acertos": 230,
+    "aceitas": 186,
+    "erros_aceitos": 28,
+    "por_estagio": [
+      50,
+      58,
+      58,
+      64
+    ],
+    "acertos_aceitos_estagio1": 37,
+    "erros_aceitos_como_1": 2
+  },
+  "simulada00": {
+    "acertos": 231,
+    "aceitas": 84,
+    "erros_aceitos": 9,
+    "por_estagio": [
+      49,
+      45,
+      80,
+      57
+    ],
+    "acertos_aceitos_estagio1": 28,
+    "erros_aceitos_como_1": 1
+  },
+  "simulada01": {
+    "acertos": 241,
+    "aceitas": 136,
+    "erros_aceitos": 17,
+    "por_estagio": [
+      49,
+      58,
+      70,
+      64
+    ],
+    "acertos_aceitos_estagio1": 32,
+    "erros_aceitos_como_1": 3
+  },
+  "simulada10": {
+    "acertos": 240,
+    "aceitas": 103,
+    "erros_aceitos": 10,
+    "por_estagio": [
+      48,
+      64,
+      68,
+      60
+    ],
+    "acertos_aceitos_estagio1": 33,
+    "erros_aceitos_como_1": 2
+  },
+  "simulada11": {
+    "acertos": 239,
+    "aceitas": 162,
+    "erros_aceitos": 23,
+    "por_estagio": [
+      48,
+      64,
+      61,
+      66
+    ],
+    "acertos_aceitos_estagio1": 35,
+    "erros_aceitos_como_1": 2
+  },
+  "simulada75_0": {
+    "acertos": 244,
+    "aceitas": 90,
+    "erros_aceitos": 11,
+    "por_estagio": [
+      52,
+      51,
+      82,
+      59
+    ],
+    "acertos_aceitos_estagio1": 31,
+    "erros_aceitos_como_1": 1
+  },
+  "simulada75_1": {
+    "acertos": 245,
+    "aceitas": 100,
+    "erros_aceitos": 9,
+    "por_estagio": [
+      52,
+      58,
+      75,
+      60
+    ],
+    "acertos_aceitos_estagio1": 33,
+    "erros_aceitos_como_1": 1
+  }
+}

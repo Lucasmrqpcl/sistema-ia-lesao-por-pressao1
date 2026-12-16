@@ -47,6 +47,87 @@ video, canvas{
     box-shadow:0 0 20px rgba(34,197,94,0.3);
 }
 
+.captura-alternativa{
+    max-width:550px;
+    margin:16px auto 0;
+    padding:14px;
+    border:1px solid #334155;
+    border-radius:12px;
+    background:#1e293b;
+    text-align:left;
+}
+
+.captura-alternativa label{
+    display:block;
+    color:#cbd5e1;
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.captura-alternativa input[type="file"]{
+    width:100%;
+    color:#e2e8f0;
+    font-size:14px;
+}
+
+.estado-captura{
+    max-width:550px;
+    margin:10px auto 0;
+    color:#facc15;
+    font-size:14px;
+}
+
+.analise-carregando{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    justify-content:center;
+    color:#bbf7d0;
+    font-size:18px;
+}
+
+.analise-spinner{
+    width:28px;
+    height:28px;
+    border:4px solid #334155;
+    border-top-color:#22c55e;
+    border-radius:50%;
+    animation:girar 0.9s linear infinite;
+}
+
+.etapas-analise{
+    margin:18px auto 0;
+    max-width:430px;
+    color:#94a3b8;
+    font-size:14px;
+    line-height:1.8;
+}
+
+.barra-analise{
+    width:min(430px, 90%);
+    height:8px;
+    margin:18px auto 0;
+    overflow:hidden;
+    border-radius:99px;
+    background:#334155;
+}
+
+.barra-analise span{
+    display:block;
+    width:42%;
+    height:100%;
+    border-radius:inherit;
+    background:linear-gradient(90deg,#22c55e,#86efac,#22c55e);
+    animation:progresso 1.25s ease-in-out infinite;
+}
+
+@keyframes progresso{
+    0%{transform:translateX(-120%);}
+    100%{transform:translateX(340%);}
+}
+
+@keyframes girar{to{transform:rotate(360deg);}}
+
 button{
     padding:15px 30px;
     border:none;
@@ -62,6 +143,40 @@ button{
 button:hover{
     background:#16a34a;
     transform:scale(1.03);
+}
+
+.btn-principal{
+    display:block;
+    width:100%;
+    max-width:620px;
+    margin:16px auto;
+    background:linear-gradient(135deg,#22c55e,#16a34a);
+    box-shadow:0 8px 24px rgba(34,197,94,.22);
+}
+
+.btn-secundario{
+    background:#334155;
+    color:#e2e8f0;
+    font-size:16px;
+}
+
+.btn-secundario:hover{
+    background:#475569;
+}
+
+.btn-link{
+    background:transparent;
+    color:#93c5fd;
+    font-size:14px;
+    padding:8px 12px;
+}
+
+.categorias-avancadas{
+    margin-top:12px;
+    padding:12px;
+    border:1px solid #475569;
+    border-radius:12px;
+    background:#0f172a;
 }
 
 #perguntas{
@@ -110,11 +225,131 @@ button:hover{
     color:#facc15;
 }
 
+.relatorio-titulo{
+    margin-top:30px;
+    color:#e2e8f0;
+    font-size:20px;
+}
+
+.metricas{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-top:15px;
+}
+
+.metrica{
+    background:#0f172a;
+    border:1px solid #475569;
+    border-radius:12px;
+    padding:16px 12px;
+    text-align:left;
+}
+
+.metrica span{
+    display:block;
+    color:#94a3b8;
+    font-size:13px;
+}
+
+.metrica strong{
+    display:block;
+    color:#f8fafc;
+    font-size:18px;
+    margin:5px 0;
+}
+
+.metrica small{
+    color:#cbd5e1;
+    font-size:12px;
+}
+
+.aviso-resultado{
+    margin-top:20px;
+    padding:14px;
+    border-left:4px solid #facc15;
+    background:#422006;
+    color:#fde68a;
+    font-size:14px;
+    text-align:left;
+}
+
+.localizacao-box{
+    margin-top:24px;
+    padding:18px;
+    border:1px solid #475569;
+    border-radius:14px;
+    background:#0f172a;
+    text-align:left;
+}
+
+.localizacao-box h3{
+    margin-top:0;
+    color:#bbf7d0;
+}
+
+.localizacao-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+    margin-top:14px;
+}
+
+.localizacao-card{
+    margin:0;
+    color:#cbd5e1;
+    font-size:13px;
+}
+
+.localizacao-card img{
+    display:block;
+    width:100%;
+    max-height:300px;
+    object-fit:contain;
+    border-radius:10px;
+    border:1px solid #334155;
+    background:#020617;
+}
+
+@media (max-width: 700px){
+    .localizacao-grid{grid-template-columns:1fr;}
+}
+
+@media (max-width: 700px){
+    .metricas{grid-template-columns:1fr;}
+}
+
 hr{
     border:1px solid #334155;
     margin:25px 0;
 }
 
+#canvas{max-height:24vh;object-fit:contain}
+#perguntas{margin-top:14px}
+details{margin:22px 0;text-align:left;border:1px solid #475569;border-radius:14px;padding:16px}
+summary{cursor:pointer;color:#93c5fd;font-weight:600}
+.resultado-final{font-size:clamp(28px,6vw,44px);margin:10px 0}
+.resultado-box p{line-height:1.5}
+#passo{color:#93c5fd;font-weight:bold}
+[hidden]{display:none!important}
+#quadro{position:relative;margin:12px auto;touch-action:none;cursor:crosshair;overflow:hidden;border-radius:12px}
+#original{display:block;width:100%;margin:0;border:none;border-radius:0;box-shadow:none}
+#selecao{position:absolute;box-sizing:border-box;border:3px solid #4ade80;box-shadow:0 0 0 5000px #02061799;pointer-events:none}
+#enquadramento p{color:#cbd5e1;line-height:1.5}
+#entrada{display:block;max-width:100%;max-height:280px;margin:12px auto}
+#opcoesTriagem{display:grid;gap:10px;max-width:680px;margin:18px auto 0}
+#opcoesTriagem button{width:100%;margin:0;text-align:left;white-space:normal;font-size:17px;line-height:1.4;padding:14px 18px}
+#opcoesTriagem button:last-child{background:#334155;color:white}
+#tituloPergunta{font-size:clamp(21px,4vw,27px);margin-bottom:10px}
+#ajudaPergunta,.historico{max-width:680px;margin:auto;line-height:1.55;color:#cbd5e1}
+.historico li{margin:12px 0}
+.historico strong{display:block;color:#f8fafc}
+.historico a{color:#93c5fd}
+#modoTela{background:#1e293b;border:1px solid #475569;border-radius:12px;padding:14px;margin:auto;max-width:620px}
+#modoTela label{cursor:pointer;font-weight:bold}
+#fotoTela{width:18px;height:18px;vertical-align:middle}
+#avisoTela{color:#fde68a;margin:8px 0 0}
+#avisoTela:empty{display:none}
 </style>
 
 </head>
@@ -126,7 +361,7 @@ hr{
     <h1>IA para Identificação de Lesões por Pressão</h1>
 
     <p class="subtitulo">
-        Sistema híbrido de apoio à decisão clínica utilizando Inteligência Artificial e triagem assistida.
+        Somente foto ou foto com até quatro perguntas · Protótipo educacional de apoio à avaliação profissional
     </p>
 
     <video id="video" autoplay playsinline></video>
@@ -137,97 +372,46 @@ hr{
         Tirar Foto
     </button>
 
+    <div class="captura-alternativa">
+        <label for="arquivoImagem">Se a câmera não abrir, selecione uma imagem para teste</label>
+        <input id="arquivoImagem" type="file" accept="image/*">
+    </div>
+
+    <p id="estadoCaptura" class="estado-captura"></p>
+
+    <section id="enquadramento" hidden>
+        <h2>Confira a área da foto</h2>
+        <p>Prefira o arquivo original a uma foto de tela. Arraste para deixar letras e bordas de fora, mantendo a área inteira e a pele ao redor. Apenas a área em verde será enviada.</p>
+        <div id="modoTela" {% if not tela_disponivel %}hidden{% endif %}>
+            <label><input type="checkbox" id="fotoTela" onchange="alternarTela()"> Fotografei uma tela de celular ou computador</label>
+            <p id="avisoTela" role="status"></p>
+        </div>
+        <div id="quadro" data-min="{{ min_side }}">
+            <canvas id="original"></canvas>
+            <div id="selecao"></div>
+        </div>
+        <p id="dimensoes" role="status"></p>
+        <button class="btn-secundario" onclick="fotoInteira()">Usar foto inteira</button>
+        <button onclick="confirmarArea()" id="confirmarArea">Foto + perguntas</button>
+        <button id="somenteIA" onclick="confirmarArea(true)">Analisar só com IA</button>
+        <button class="btn-secundario" onclick="novaAnalise()">Trocar foto</button>
+    </section>
     <canvas id="canvas" style="display:none;"></canvas>
 
     <div id="perguntas" style="display:none;">
 
-        <!-- PERGUNTA 1 -->
-        <div class="pergunta" id="p0">
-
-            <h2>
-                É possível visualizar músculo, osso ou tendão?
-            </h2>
-
-            <div class="opcoes">
-
-                <button onclick="responder('Estágio 4')">
-                    Sim
-                </button>
-
-                <button onclick="proximaPergunta()">
-                    Não
-                </button>
-
-            </div>
-
-        </div>
-
-        <!-- PERGUNTA 2 -->
-        <div class="pergunta" id="p1">
-
-            <h2>
-                Existe tecido amarelado/gorduroso visível ou cavidade profunda?
-            </h2>
-
-            <div class="opcoes">
-
-                <button onclick="responder('Estágio 3')">
-                    Sim
-                </button>
-
-                <button onclick="proximaPergunta()">
-                    Não
-                </button>
-
-            </div>
-
-        </div>
-
-        <!-- PERGUNTA 3 -->
-        <div class="pergunta" id="p2">
-
-            <h2>
-                Existe bolha, abrasão ou perda parcial/superficial da pele?
-            </h2>
-
-            <div class="opcoes">
-
-                <button onclick="responder('Estágio 2')">
-                    Sim
-                </button>
-
-                <button onclick="proximaPergunta()">
-                    Não
-                </button>
-
-            </div>
-
-        </div>
-
-        <!-- PERGUNTA 4 -->
-        <div class="pergunta" id="p3">
-
-            <h2>
-                Existe apenas vermelhidão persistente sem rompimento da pele?
-            </h2>
-
-            <div class="opcoes">
-
-                <button onclick="responder('Estágio 1')">
-                    Sim
-                </button>
-
-                <button onclick="proximaPergunta()">
-                    Não
-                </button>
-
-            </div>
-
-        </div>
-
+        <section class="pergunta" style="display:block" aria-live="polite">
+            <div id="passo"></div>
+            <h2 id="tituloPergunta" tabindex="-1"></h2>
+            <p id="ajudaPergunta"></p>
+            <div id="opcoesTriagem"></div>
+        </section>
+        <button class="btn-secundario" id="anterior" onclick="voltarPergunta()">Voltar uma pergunta</button>
+        <button class="btn-secundario" onclick="editarArea()">Ajustar área</button>
+        <button class="btn-secundario" onclick="novaAnalise()">Trocar foto</button>
     </div>
 
-    <div id="resultado"></div>
+    <div id="resultado" aria-live="polite"></div>
 
 </div>
 
@@ -237,29 +421,67 @@ const video = document.getElementById('video');
 
 const canvas = document.getElementById('canvas');
 
-let perguntaAtual = 0;
+const arquivoImagem = document.getElementById('arquivoImagem');
 
-let resultadoTriagem = null;
+const estadoCaptura = document.getElementById('estadoCaptura');
 
-// WEBCAM
-navigator.mediaDevices.getUserMedia({
-    video:true
-})
+const roteiro = {{ perguntas | tojson }};
+let etapa = 'inicio';
+const caminho = [];
 
-.then(stream => {
 
-    video.srcObject = stream;
 
-})
+let analiseEmAndamento = false;
 
-.catch(err => {
+let intervaloAnalise = null;
 
-    alert("Erro ao acessar webcam.");
+function informarCaptura(mensagem, erro = false){
 
-});
+    estadoCaptura.textContent = mensagem;
+    estadoCaptura.style.color = erro ? '#fca5a5' : '#facc15';
+
+}
+
+// WEBCAM: tenta a câmera traseira e depois a câmera padrão, pois alguns
+// navegadores não aceitam a restrição de facingMode.
+function iniciarCamera(){
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+        informarCaptura('Este navegador não oferece acesso à câmera.', true);
+        return;
+    }
+
+    const tentativaPrincipal = navigator.mediaDevices.getUserMedia({
+        video:{facingMode:{ideal:'environment'}},
+        audio:false
+    });
+
+    tentativaPrincipal
+        .catch(() => navigator.mediaDevices.getUserMedia({video:true, audio:false}))
+        .then(stream => {
+            video.srcObject = stream;
+            video.onloadedmetadata = () => {
+                video.play().catch(() => {});
+                informarCaptura('Câmera pronta. Aponte para a lesão e toque em “Tirar Foto”.');
+            };
+        })
+        .catch(() => {
+            informarCaptura('Câmera indisponível neste navegador. Para o fluxo principal, libere a câmera e recarregue a página.', true);
+        });
+
+}
+
+iniciarCamera();
 
 // FOTO
 function tirarFoto(){
+
+    if (!video.videoWidth || !video.videoHeight){
+
+        informarCaptura('A câmera ainda não está disponível. Selecione uma imagem do computador para continuar.', true);
+        return;
+
+    }
 
     const context = canvas.getContext('2d');
 
@@ -278,52 +500,300 @@ function tirarFoto(){
     // esconder botão
     document.getElementById('botaoFoto').style.display = 'none';
 
-    // mostrar perguntas
-    document.getElementById('perguntas').style.display = 'block';
+    arquivoImagem.disabled = true;
 
-    mostrarPergunta();
+    prepararFoto();
 
 }
 
-// MOSTRAR PERGUNTA
-function mostrarPergunta(){
+// IMAGEM DO COMPUTADOR: alternativa quando o navegador não libera a câmera.
+arquivoImagem.addEventListener('change', event => {
 
-    let perguntas = document.querySelectorAll('.pergunta');
+    const arquivo = event.target.files && event.target.files[0];
+    if (!arquivo) return;
 
-    perguntas.forEach(p => p.style.display = 'none');
-
-    if(perguntaAtual < perguntas.length){
-
-        perguntas[perguntaAtual].style.display = 'block';
-
-    }else{
-
-        enviarAnalise();
-
+    if (!arquivo.type.startsWith('image/')){
+        informarCaptura('Selecione um arquivo de imagem válido.', true);
+        arquivoImagem.value = '';
+        return;
     }
 
+    const leitor = new FileReader();
+    leitor.onload = evento => {
+
+        const imagem = new Image();
+        imagem.onload = () => {
+
+            if (!imagem.naturalWidth || !imagem.naturalHeight){
+                informarCaptura('Não foi possível ler essa imagem. Tente outro arquivo.', true);
+                return;
+            }
+
+            const context = canvas.getContext('2d');
+            canvas.width = imagem.naturalWidth;
+            canvas.height = imagem.naturalHeight;
+            context.drawImage(imagem, 0, 0);
+
+            video.style.display = 'none';
+            canvas.style.display = 'block';
+            document.getElementById('botaoFoto').style.display = 'none';
+            arquivoImagem.disabled = true;
+            prepararFoto();
+        };
+        imagem.onerror = () => informarCaptura('Não foi possível decodificar essa imagem. Tente JPG ou PNG.', true);
+        imagem.src = evento.target.result;
+
+    };
+    leitor.onerror = () => informarCaptura('Falha ao abrir o arquivo selecionado.', true);
+    leitor.readAsDataURL(arquivo);
+
+});
+
+const quadro = document.getElementById('quadro');
+const original = document.getElementById('original');
+const painel = document.getElementById('enquadramento');
+let area, inicio = null;
+
+// Sugere uma moldura somente quando existe uma faixa escura próxima da borda.
+// O usuário vê e pode alterar toda a seleção antes de enviar.
+function sugerirTela(pixels,w,h){
+    if (w<200 || h<200) return null;
+    const pontos=[];
+    for(let k=1;k<=19;k++){
+        const x=Math.floor(w*k/20);
+        let ultimo=-1,seguidos=0;
+        for(let y=0;y<h*.25;y++){
+            const i=4*(y*w+x);
+            seguidos = pixels[i]+pixels[i+1]+pixels[i+2]<270 ? seguidos+1 : 0;
+            if(seguidos>=Math.max(3,h*.014)) ultimo=y;
+        }
+        if(ultimo>=0) pontos.push(ultimo);
+    }
+    if(pontos.length<16) return null;
+    pontos.sort((a,b)=>a-b);
+    const topo=pontos[pontos.length-2]+Math.round(h*.025);
+    if(topo>h*.26 || pontos[0]<1 || pontos.at(-2)-pontos[1]>h*.16) return null;
+    return {x:Math.round(w*.05),y:topo,w:Math.round(w*.92),h:Math.round(h*.92)-topo};
 }
 
-// PRÓXIMA PERGUNTA
-function proximaPergunta(){
+// Apenas um aviso. Uma sombra no canto também pode parecer uma borda.
+function bordaParcial(rgba){
+    const luz=(x,y)=>{
+        const i=4*(100*y+x);
+        return (rgba[i]+rgba[i+1]+rgba[i+2])/3;
+    };
+    for(const direita of [false,true]){
+        const pontos=[], contrastes=[];
+        let canto=0;
+        for(let i=2;i<52;i+=3){
+            const x=direita ? 99-i : i;
+            let y=0;
+            while(y<14 && luz(x,y)<90) y++;
+            if(y<2 || y>11) continue;
+            if(i<12) canto++;
+            pontos.push([i,y]);
+            contrastes.push(luz(x,y+2)-luz(x,y-2));
+        }
+        const n=pontos.length;
+        if(n<8 || canto<3 || pontos[0][1]-pontos[n-1][1]<3) continue;
+        contrastes.sort((a,b)=>a-b);
+        if((contrastes[Math.floor(n/2)]+contrastes[Math.floor((n-1)/2)])/2<45) continue;
+        let sx=0,sy=0,xx=0,yy=0,xy=0;
+        for(const [x,y] of pontos){
+            sx+=x;sy+=y;xx+=x*x;yy+=y*y;xy+=x*y;
+        }
+        if((n*xy-sx*sy)/Math.sqrt((n*xx-sx*sx)*(n*yy-sy*sy)) < -.92) return true;
+    }
+    return false;
+}
 
-    perguntaAtual++;
+let possivelBorda=false;
+const opcaoTela=document.getElementById('fotoTela');
+let sugestaoTela=null;
+function atualizarAvisoTela(){
+    document.getElementById('avisoTela').textContent = opcaoTela.checked
+        ? 'Modo experimental para fotos de tela. Confira a área verde antes de enviar.'
+        : possivelBorda ? 'Pode haver uma borda de tela no canto da foto. Se fotografou um celular ou monitor, marque a opção acima. O enquadramento escolhido será mantido.' : '';
+}
 
+function alternarTela(){
+    const ativa=opcaoTela.checked;
+    if(ativa && sugestaoTela){
+        area={...sugestaoTela};
+        exibirArea();
+    } else if(!ativa && sugestaoTela) fotoInteira();
+    atualizarAvisoTela();
+}
+
+function prepararFoto(){
+    original.width = canvas.width;
+    original.height = canvas.height;
+    original.getContext('2d').drawImage(canvas,0,0);
+    editarArea();
+    fotoInteira();
+    sugestaoTela=document.getElementById('modoTela').hidden ? null :
+        sugerirTela(original.getContext('2d').getImageData(0,0,original.width,original.height).data,original.width,original.height);
+    const mini=document.createElement('canvas');
+    mini.width=mini.height=100;
+    const ctx=mini.getContext('2d');
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(original,0,0,100,100);
+    possivelBorda=!sugestaoTela && bordaParcial(ctx.getImageData(0,0,100,100).data);
+    opcaoTela.checked=Boolean(sugestaoTela);
+    alternarTela();
+}
+
+function editarArea(){
+    inicio = null;
+    document.getElementById('resultado').innerHTML = '';
+    document.getElementById('perguntas').style.display = 'none';
+    document.querySelector('.captura-alternativa').hidden = true;
+    estadoCaptura.hidden = true;
+    canvas.style.display = 'none';
+    painel.hidden = false;
+    quadro.style.width = 'min(100%, 650px, ' + (50*original.width/original.height) + 'vh)';
+    painel.scrollIntoView({block:'start'});
+}
+
+function fotoInteira(){
+    area = {x:0,y:0,w:original.width,h:original.height};
+    exibirArea();
+}
+
+function exibirArea(){
+    const {x,y,w,h} = area;
+    Object.assign(document.getElementById('selecao').style,{
+        left:100*x/original.width+'%',top:100*y/original.height+'%',
+        width:100*w/original.width+'%',height:100*h/original.height+'%'
+    });
+    const pequena = Math.min(w,h) < Number(document.getElementById('quadro').dataset.min);
+    document.getElementById('confirmarArea').disabled = pequena;
+    document.getElementById('somenteIA').disabled = pequena;
+    document.getElementById('dimensoes').textContent = (w===original.width && h===original.height ? 'Foto inteira' : 'Área selecionada') +
+        ' · '+w+' × '+h+' px' + (pequena ? ' · Área pequena demais. Amplie a seleção ou troque a foto.' : '');
+}
+
+function ponto(e){
+    const r = quadro.getBoundingClientRect();
+    const pos = (v,n) => Math.round(Math.max(0,Math.min(1,v))*n);
+    return {x:pos((e.clientX-r.left)/r.width,original.width),y:pos((e.clientY-r.top)/r.height,original.height)};
+}
+
+quadro.onpointerdown = e => {
+    if (!e.isPrimary || e.button!==0) return;
+    quadro.setPointerCapture(e.pointerId);
+    inicio = ponto(e);
+};
+quadro.onpointermove = e => {
+    if (!inicio || !e.isPrimary) return;
+    const {x,y} = ponto(e);
+    area = {x:Math.min(x,inicio.x), y:Math.min(y,inicio.y), w:Math.abs(x-inicio.x), h:Math.abs(y-inicio.y)};
+    exibirArea();
+};
+quadro.onpointerup = e => {
+    if (!inicio || !e.isPrimary) return;
+    quadro.onpointermove(e);
+    inicio = null;
+    if (!area.w || !area.h) fotoInteira();
+};
+quadro.onpointercancel = () => { inicio=null; fotoInteira(); };
+
+function confirmarArea(soIA=false){
+    const {x,y,w,h} = area;
+    canvas.width=w;
+    canvas.height=h;
+    canvas.getContext('2d').drawImage(original,x,y,w,h,0,0,w,h);
+    painel.hidden=true;
+    if (soIA){
+        caminho.length = 0;
+        enviarAnalise(true);
+    } else {
+        voltarParaTriagem();
+    }
+}
+
+function mostrarPergunta(){
+    const atual = roteiro[etapa];
+    document.getElementById('passo').textContent = 'Pergunta ' + (caminho.length+1) + ' de 4';
+    document.getElementById('anterior').hidden = !caminho.length;
+    const titulo = document.getElementById('tituloPergunta');
+    titulo.textContent = atual.titulo;
+    document.getElementById('ajudaPergunta').textContent = atual.ajuda;
+    const opcoes = document.getElementById('opcoesTriagem');
+    opcoes.replaceChildren();
+    atual.opcoes.forEach(([texto, destino], indice) => {
+        const botao = document.createElement('button');
+        botao.textContent = texto;
+        botao.onclick = () => {
+            if (analiseEmAndamento || roteiro[etapa] !== atual) return;
+            caminho.push({etapa, indice});
+            etapa = destino;
+            if (roteiro[etapa]) mostrarPergunta();
+            else enviarAnalise();
+        };
+        opcoes.appendChild(botao);
+    });
+    titulo.focus({preventScroll:true});
+    document.getElementById('perguntas').scrollIntoView({block:'nearest'});
+}
+
+function voltarPergunta(){
+    if (!caminho.length || analiseEmAndamento) return;
+    etapa = caminho.pop().etapa;
     mostrarPergunta();
-
-}
-
-// RESPONDER
-function responder(estagio){
-
-    resultadoTriagem = estagio;
-
-    enviarAnalise();
-
 }
 
 // ENVIAR
-function enviarAnalise(){
+function repetirComOutraFonte(){
+    if (analiseEmAndamento || document.getElementById('modoTela').hidden) return;
+    opcaoTela.checked = !opcaoTela.checked;
+    // Reutilizar o mesmo canvas, sem recortar nem redimensionar novamente.
+    atualizarAvisoTela();
+    enviarAnalise(true);
+}
+
+function enviarAnalise(soIA=false){
+
+    if (analiseEmAndamento) return;
+
+    if (!canvas.width || !canvas.height){
+        informarCaptura('Nenhuma imagem válida foi capturada ou selecionada.', true);
+        return;
+    }
+
+    analiseEmAndamento = true;
+    document.getElementById('perguntas').style.display = 'none';
+    video.style.display = 'none';
+    canvas.style.display = 'none';
+    document.getElementById('resultado').innerHTML = `
+        <div class="resultado-box">
+            <div class="analise-carregando">
+                <span class="analise-spinner"></span>
+                <strong id="textoAnalise">Preparando a imagem...</strong>
+            </div>
+            <div class="barra-analise"><span></span></div>
+            <div class="etapas-analise">
+                <div id="etapaCaptura">✓ Captura recebida</div>
+                <div id="etapaLocalizacao">○ Gerando o mapa de atenção</div>
+                <div id="etapaClassificacao">○ Classificando o estágio</div>
+            </div>
+        </div>
+    `;
+
+    const mensagens = [
+        'Preparando a imagem...',
+        'Gerando o mapa de atenção...',
+        soIA ? 'Analisando a foto...' : 'Comparando a foto com as respostas...',
+        soIA ? 'Preparando a leitura da IA...' : 'Preparando o resultado híbrido...'
+    ];
+    let mensagemAtual = 0;
+    const atualizarMensagem = () => {
+        const elemento = document.getElementById('textoAnalise');
+        if (elemento) elemento.textContent = mensagens[mensagemAtual % mensagens.length];
+        mensagemAtual += 1;
+    };
+    atualizarMensagem();
+    intervaloAnalise = setInterval(atualizarMensagem, 900);
 
     fetch('/analisar',{
 
@@ -337,49 +807,150 @@ function enviarAnalise(){
 
             imagem: canvas.toDataURL('image/png'),
 
-            triagem: resultadoTriagem
+            foto_tela: opcaoTela.checked,
+            modo: soIA ? 'ia' : 'hibrido',
+            respostas: soIA ? undefined : caminho.map(item => item.indice)
 
         })
 
     })
 
-    .then(res => res.json())
+    .then(res => {
+        if (!res.ok) throw new Error('Falha na análise');
+        return res.json();
+    })
 
     .then(data => {
 
+        analiseEmAndamento = false;
+        if (intervaloAnalise) clearInterval(intervaloAnalise);
+        intervaloAnalise = null;
+
         document.getElementById('perguntas').style.display = 'none';
+
+        const percentual = valor => valor === null || valor === undefined
+            ? 'Não realizada'
+            : `${Number(valor).toFixed(1).replace('.', ',')}%`;
+
+        const resultadoTriagem = data.resultado_triagem || 'Não realizada';
+        if (data.compatibilidade === 'Erro') throw new Error('Falha na análise');
+        const acordo = data.compatibilidade === 'Concordantes';
+        const conflitoProfundo = data.resultado === 'Revisão necessária' &&
+            [resultadoTriagem, data.principal_imagem].sort().join('|') === 'Estágio 3|Estágio 4';
+        const mostrarEscore = soIA && data.resultado === 'Não conclusivo' && data.principal_imagem && data.escore_base != null;
+        const aviso = soIA && data.compatibilidade === 'Somente IA'
+            ? (data.imagem_conclusiva ? 'Sugestão baseada apenas na foto. A IA compara quatro estágios e não confirma se a causa foi pressão.' : 'O escore ficou abaixo do limite de ' + percentual(data.limiar_imagem) + '. A foto não permitiu definir o estágio.')
+            : data.conflito_superficial
+            ? 'Você descreveu uma bolha com líquido claro ou uma ferida rasa. A leitura da foto divergiu dessa descrição. Nenhum estágio foi atribuído.' +
+              (resultadoTriagem === 'Pressão não confirmada' ? ' A causa também precisa ser confirmada.' : '')
+            : data.compatibilidade === 'Causa desconhecida'
+            ? 'A pressão no local não foi confirmada. Registramos o que você observou, mas a causa precisa ser avaliada antes de indicar um estágio.'
+            : conflitoProfundo
+            ? 'A foto e as respostas apontam para estágios diferentes. Para distinguir 3 de 4, a equipe precisa avaliar quais estruturas estão expostas. Só a profundidade não resolve essa dúvida.'
+            : data.provisoria
+            ? 'Hipótese da triagem. Esse estágio teve o maior escore na foto, mas a IA foi inconclusiva. É necessária revisão profissional.'
+            : acordo ? 'A análise da foto e as respostas às perguntas mestre indicam o mesmo estágio.'
+            : data.compatibilidade === 'Triagem inconclusiva' ? 'As respostas não permitem concluir a triagem. Veja a leitura individual da foto nos detalhes ou reveja as respostas.'
+            : data.compatibilidade === 'Divergente' ? 'A foto e as respostas indicam estágios diferentes. Solicite avaliação profissional.'
+            : data.compatibilidade === 'Qualidade insuficiente' ? 'Refaça a foto. ' + data.qualidade_imagem.sinais.join(', ') + '.'
+            : data.compatibilidade === 'Classificação informativa' ? 'Situação indicada na triagem. A classificação automática foi suspensa.'
+            : 'A imagem foi inconclusiva e não há concordância suficiente para sugerir um estágio.';
+        const localizacao = (soIA || acordo) && data.imagem_conclusiva && data.classe_mapa === data.resultado && data.localizacao_lesao;
+        const blocoLocalizacao = localizacao?.disponivel && localizacao?.adequada
+            ? `
+            <div class="localizacao-box">
+                <h3>Mapa de atenção da MobileNetV2</h3>
+                <p>Este mapa explica apenas a leitura da MobileNetV2. ${localizacao.observacao}</p>
+                <div class="localizacao-grid">
+                    <figure class="localizacao-card">
+                        <img src="${localizacao.imagem_recorte}" alt="Recorte experimental da região de interesse">
+                        <figcaption>Detalhe do mapa · área aproximada: ${Number(localizacao.area_relativa).toFixed(1).replace('.', ',')}%</figcaption>
+                    </figure>
+                    <figure class="localizacao-card">
+                        <img src="${localizacao.imagem_mapa}" alt="Mapa de atenção e caixa da região de interesse">
+                        <figcaption>Intensidade média do mapa de atenção (Grad-CAM) · ${Number(localizacao.confianca_localizacao).toFixed(1).replace('.', ',')}%</figcaption>
+                    </figure>
+                </div>
+                <p><small>A intensidade do mapa não mede a precisão da localização nem a confiança no estágio. O mapa é experimental. O recorte acima não foi usado para classificar a foto. A decisão continua exigindo conferência clínica.</small></p>
+            </div>
+            `
+            : localizacao?.disponivel
+                ? `<div class="localizacao-box"><h3>Localização não confirmada</h3><p>Este mapa explica apenas a leitura da MobileNetV2. ${localizacao.observacao}</p><p><small>A captura continuará sendo analisada sem um recorte automático confiável.</small></p></div>`
+                : '';
 
         document.getElementById('resultado').innerHTML = `
 
         <div class="resultado-box">
 
-            <h2>Resultado da Análise</h2>
+            <strong>${soIA ? 'RESULTADO DA IA' : 'RESULTADO HÍBRIDO'}</strong>
+            <h2 class="resultado-final" style="color:${acordo ? '#4ade80' : '#facc15'}">
+                ${data.provisoria ? 'Hipótese de triagem · ' : (acordo || (soIA && data.imagem_conclusiva)) ? 'Sugestão · ' : ''}${data.resultado}
+            </h2>
+            ${mostrarEscore ? `<p><strong>Maior escore da foto · ${data.principal_imagem} (${percentual(data.escore_base)})</strong></p>` : ''}
+            <p>${aviso}</p>
+            ${data.foto_tela ? '<p>Foto de tela · modo experimental. Prefira o arquivo original quando disponível.</p>' : ''}
+            ${data.conflito_pele && !data.conflito_superficial ? '<p class="aviso-resultado">A foto teve maior escore para estágio 1, que exige pele íntegra. Você descreveu bolha, abertura ou cobertura da ferida. A leitura da foto não confirma essa descrição.</p>' : ''}
+            ${data.descricao_superficial && data.resultado === 'Revisão necessária' ? '<p>Se a causa for pressão, esses sinais podem ser compatíveis com o estágio 2. A confirmação depende de avaliação profissional.</p>' : ''}
+            <small>Uso educacional e experimental. Requer confirmação por profissional habilitado.</small>
+            <details>
+            <summary>Ver detalhes e resultados individuais</summary>
+            ${soIA ? `<div class="metrica">
+                <span>${data.modelo_visual}</span>
+                <strong>${data.confianca_imagem == null ? 'Imagem inadequada' : 'Maior escore · ' + percentual(data.confianca_imagem)}</strong>
+                <small>Limite da IA · ${percentual(data.limiar_imagem)}</small>
+            </div>` : `<div class="metricas">
 
-            <hr>
+                <div class="metrica">
+                    <span>Imagem · IA</span>
+                    <strong>${data.resultado_ia}</strong>
+                    <small>${data.principal_imagem ? data.modelo_visual + (data.imagem_conclusiva ? ' · ' + percentual(data.escore_base) : ' · Sem estágio atribuído') : 'Classificação suspensa'}
+                    ${data.confianca_estagios34 != null ? '<br>Especialista 3/4 · ' + percentual(data.confianca_estagios34) : ''}</small>
+                </div>
 
-            <div class="resultado-final">
+                <div class="metrica">
+                    <span>Triagem guiada</span>
+                    <strong>${resultadoTriagem}</strong>
+                    <small>Perguntas mestre</small>
+                </div>
 
-                ${data.resultado}
+                <div class="metrica">
+                    <span>Concordância</span>
+                    <strong>${data.compatibilidade}</strong>
+                    <small>Limite da IA: ${percentual(data.limiar_imagem)}</small>
+                </div>
 
-            </div>
+            </div>`}
 
-            <div class="status">
-
-                Compatibilidade Clínica:
-                ${data.compatibilidade}
-
-            </div>
-
-            <div class="info">
-
-                Resultado obtido através da combinação
-                entre Inteligência Artificial e triagem clínica.
-
-            </div>
-
+            ${data.escores_inconclusivos ? `
+            <div class="aviso-resultado">
+                <strong>Escores da foto · sem classificação final</strong>
+                ${data.escores_inconclusivos.map(item => `
+                    <div style="display:grid;grid-template-columns:auto 1fr 4em;align-items:center;gap:12px;margin:8px 0">
+                        <span>${item.estagio}</span>
+                        <progress style="width:100%" value="${item.valor}" max="100"></progress>
+                        <span>${percentual(item.valor)}</span>
+                    </div>`).join('')}
+                Nenhum estágio foi confirmado. ${soIA ? 'Peça uma avaliação profissional.' : data.triagem_concluida ? 'A triagem foi registrada. O caso requer revisão profissional.' : 'A dúvida foi registrada. Peça uma avaliação profissional.'}
+            </div>` : ''}
+            ${soIA ? '' : `<div class="historico">
+                <h3>Como a triagem chegou ao resultado</h3>
+                <ol id="historicoTriagem"></ol>
+                <p>Critérios adaptados de <a href="https://doi.org/10.1016/j.abdp.2025.501187" target="_blank" rel="noopener">Velozo e colaboradores (2025)</a> e <a href="https://pubmed.ncbi.nlm.nih.gov/27749790/" target="_blank" rel="noopener">Edsberg e colaboradores (2016)</a>.</p>
+            </div>`}
+            <h3>Foto enviada para análise</h3>
+            <img id="entrada" alt="Enquadramento enviado ao modelo">
+            ${data.conflito_superficial ? '<p>Se fotografou uma tela, prefira o arquivo original. Confira se o enquadramento inclui a bolha e a pele ao redor, sem bordas do aparelho ou reflexos.</p>' : ''}
+            ${blocoLocalizacao}
+            </details>
+            ${soIA && !document.getElementById('modoTela').hidden && data.principal_imagem ? `
+                <p>${data.foto_tela ? 'Se usou o arquivo original, escolha o modo de foto direta.' : 'Modo de foto direta. Se fotografou um celular ou monitor, use o modo de tela.'}</p>
+                <button class="btn-secundario" onclick="repetirComOutraFonte()">${data.foto_tela ? 'Reanalisar como foto direta' : 'Reanalisar como foto de tela'}</button>
+            ` : ''}
+            <button class="btn-secundario" onclick="editarArea()">Ajustar área</button>
+            <button class="btn-secundario" onclick="voltarParaTriagem()">${soIA ? 'Adicionar perguntas à análise' : 'Rever respostas'}</button>
             <button onclick="novaAnalise()">
 
-                Tirar Outra Foto
+                Nova análise
 
             </button>
 
@@ -387,32 +958,73 @@ function enviarAnalise(){
 
         `;
 
+        for (const [pergunta,resposta] of data.historico || []){
+            const li = document.createElement('li');
+            const escolha = document.createElement('strong');
+            li.textContent = pergunta;
+            escolha.textContent = resposta;
+            li.appendChild(escolha);
+            document.getElementById('historicoTriagem').appendChild(li);
+        }
+        document.getElementById('entrada').src = canvas.toDataURL('image/png');
     })
 
     .catch(err => {
 
-        alert("Erro ao analisar imagem.");
+        analiseEmAndamento = false;
+        if (intervaloAnalise) clearInterval(intervaloAnalise);
+        intervaloAnalise = null;
+        document.getElementById('resultado').innerHTML = `
+            <div class="resultado-box">
+                <h2>Não foi possível concluir a leitura</h2>
+                <p class="aviso-resultado">Verifique se o servidor está executando e tente novamente com uma imagem JPG ou PNG.</p>
+                <button onclick="novaAnalise()">Tentar novamente</button>
+            </div>
+        `;
 
     });
 
 }
 
+function voltarParaTriagem(){
+
+    document.getElementById('resultado').innerHTML = '';
+    document.getElementById('perguntas').style.display = 'block';
+    etapa = 'inicio';
+    caminho.length = 0;
+    canvas.style.display = 'block';
+    document.querySelector('.captura-alternativa').hidden = true;
+    estadoCaptura.hidden = true;
+
+    mostrarPergunta();
+
+}
+
 // RESET
 function novaAnalise(){
+    painel.hidden=true;
+    original.width=canvas.width=0;
 
-    perguntaAtual = 0;
+    etapa = 'inicio';
+    caminho.length = 0;
 
-    resultadoTriagem = null;
+
 
     document.getElementById('resultado').innerHTML = '';
 
     document.getElementById('perguntas').style.display = 'none';
+    document.querySelector('.captura-alternativa').hidden = false;
+    estadoCaptura.hidden = false;
 
     canvas.style.display = 'none';
 
     video.style.display = 'block';
 
     document.getElementById('botaoFoto').style.display = 'inline-block';
+
+    arquivoImagem.disabled = false;
+    arquivoImagem.value = '';
+    informarCaptura('Câmera pronta ou selecione uma nova imagem do computador.');
 
 }
 
